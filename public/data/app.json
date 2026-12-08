@@ -43,5 +43,10 @@
     "directory": "./app/MasGalon",
     "title": "Mas Galon",
     "description": "Pesan galon air dan gas LPG dengan sistem abunemen prabayar praktis di Perum Dinar Mas."
+  },
+  {
+    "directory": "./app/PenerimaTamu",
+    "title": "Penerima Tamu Sidang Polines 2026",
+    "description": "Bantu Pak Yudan menjadi pengarah tamu Direktur dan VIP untuk penerima tamu Sidang Polines 2026"
   }
 ]

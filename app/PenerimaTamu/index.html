@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Penerima Tamu Sidang Polines 2026</title>
+  <link rel="icon" href="./public/images/icon.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #2b3952;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --direktur: #f59e0b;
+      --direktur-bg: rgba(245, 158, 11, 0.16);
+      --vip: #38bdf8;
+      --vip-bg: rgba(56, 189, 248, 0.16);
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.2);
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 84px;
+    }
+
+    /* Sticky Top Controls */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .stat-pill.direktur {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--direktur-bg);
+    }
+
+    .stat-pill.vip {
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--vip-bg);
+    }
+
+    .stat-pill.total {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--ok-bg);
+    }
+
+    .search-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--vip);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      padding: 4px 6px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-search.visible {
+      display: block;
+    }
+
+    .icon-btn {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn.danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Filter Chips */
+    .filters-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filters-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .chip.active {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #f8fafc;
+    }
+
+    .chip-sep {
+      width: 1px;
+      background: var(--border);
+      margin: 2px 2px;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .reguler-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .reguler-banner strong {
+      color: #ffffff;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title.direktur { color: #fcd34d; }
+    .section-title.vip { color: #7dd3fc; }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Guest Grid */
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .guest-grid.single-col {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .guest-grid,
+      .guest-grid.single-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      #btnColToggle {
+        display: none;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .guest-grid,
+      .guest-grid.single-col {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    /* Guest Card */
+    .guest-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .guest-card:active {
+      transform: scale(0.98);
+    }
+
+    .guest-card.role-direktur {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .guest-card.role-vip {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .guest-card.checked-in {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+
+    .photo-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    .guest-card.checked-in .photo-box img {
+      filter: grayscale(40%) brightness(0.65);
+    }
+
+    .role-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .role-badge.direktur {
+      background: rgba(245, 158, 11, 0.95);
+      color: #1c1917;
+    }
+
+    .role-badge.vip {
+      background: rgba(56, 189, 248, 0.95);
+      color: #082f49;
+    }
+
+    .zoom-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .status-overlay {
+      position: absolute;
+      inset: auto 8px 8px 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      backdrop-filter: blur(6px);
+    }
+
+    .guest-card:not(.checked-in) .status-overlay {
+      background: rgba(15, 23, 42, 0.76);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .guest-card.checked-in .status-overlay {
+      background: rgba(16, 185, 129, 0.95);
+      color: #022c22;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .card-body {
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .guest-name {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .guest-subtitle {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .seat-note {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .guest-card.role-direktur .seat-note { color: #fde68a; }
+    .guest-card.role-vip .seat-note { color: #bae6fd; }
+    .guest-card.checked-in .seat-note { color: #6ee7b7; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Zoom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-photo-wrap {
+      position: relative;
+      width: 100%;
+      max-height: 62vh;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .modal-photo-wrap img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .modal-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .modal-toggle-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-toggle-btn.mark-in {
+      background: var(--ok);
+      color: #022c22;
+    }
+
+    .modal-toggle-btn.mark-out {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 40;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      max-width: calc(100vw - 24px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #7dd3fc;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row">
+        <div class="title-group">
+          <h1>Penerima Tamu Sidang Polines 2026</h1>
+          <p class="app-subtitle">Bantu Pak Yudan mengarahkan Direktur &amp; VIP • Penerima Tamu</p>
+        </div>
+        <div class="stats-row" id="statsRow"></div>
+      </div>
+
+      <div class="search-actions">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari nama tamu..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearch" class="clear-search" aria-label="Hapus pencarian">✕</button>
+        </div>
+        <button type="button" id="btnColToggle" class="icon-btn" title="Ubah ukuran kartu">1 Kolom</button>
+        <button type="button" id="btnReset" class="icon-btn danger" title="Reset semua status masuk">Reset</button>
+      </div>
+
+      <div class="filters-row" role="tablist" aria-label="Filter tamu">
+        <button type="button" class="chip active" data-status="all">Semua</button>
+        <button type="button" class="chip" data-status="pending">Belum Masuk</button>
+        <button type="button" class="chip" data-status="checked">Sudah Masuk</button>
+        <span class="chip-sep" aria-hidden="true"></span>
+        <button type="button" class="chip active" data-role="all">Semua Kursi</button>
+        <button type="button" class="chip" data-role="direktur">👑 Direktur</button>
+        <button type="button" class="chip" data-role="vip">⭐ VIP</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="reguler-banner">
+      <span>🪑 Tamu <strong>di luar daftar ini</strong> → arahkan ke <strong>Kursi Reguler</strong>.</span>
+      <span>Ketuk kartu untuk toggle masuk</span>
+    </div>
+
+    <div id="guestContainer"></div>
+  </main>
+
+  <!-- Zoom Lightbox Modal -->
+  <div id="zoomModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-photo-wrap">
+        <img id="modalImg" src="" alt="" />
+        <button type="button" id="modalClose" class="modal-close" aria-label="Tutup pratinjau">✕</button>
+      </div>
+      <div class="modal-body">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <div id="modalMeta" class="modal-meta"></div>
+        <button type="button" id="modalToggleBtn" class="modal-toggle-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" id="toastUndo" class="toast-undo">Urungkan</button>
+  </div>
+
+  <script>
+    const COOKIE_NAME = 'penerima_tamu_checked_v1';
+    const COOKIE_MAX_AGE = 60 * 60 * 24 * 14; // 14 hari
+
+    const GUESTS = [
+      // Petinggi / Direktur
+      {
+        id: '01',
+        name: 'Dr. Garup Lambang Goro',
+        role: 'direktur',
+        roleLabel: 'Direktur',
+        seatLabel: 'Kursi Direktur',
+        photo: './public/images/guests/01_Dr_Garup_Lambang_Goro.jpg'
+      },
+      {
+        id: '02',
+        name: 'Prof. Dr. Ir. Dwiana Hendrawati',
+        role: 'direktur',
+        roleLabel: 'Direktur',
+        seatLabel: 'Kursi Direktur',
+        photo: './public/images/guests/02_Prof_Dr_Ir_Dwiana_Hendrawati.jpg'
+      },
+      {
+        id: '03',
+        name: 'Sahid, S.T., M.T.',
+        role: 'direktur',
+        roleLabel: 'Direktur',
+        seatLabel: 'Kursi Direktur',
+        photo: './public/images/guests/03_Sahid_ST_MT.jpg'
+      },
+      {
+        id: '04',
+        name: 'Dr. Bagus Yunianto Wibowo',
+        role: 'direktur',
+        roleLabel: 'Direktur',
+        seatLabel: 'Kursi Direktur',
+        photo: './public/images/guests/04_Dr_Bagus_Yunianto_Wibowo.jpg'
+      },
+      {
+        id: '05',
+        name: 'Prof. Dr. Ir. Kurnianingsih',
+        role: 'direktur',
+        roleLabel: 'Direktur',
+        seatLabel: 'Kursi Direktur',
+        photo: './public/images/guests/05_Prof_Dr_Ir_Kurnianingsih.jpg'
+      },
+      // Tamu VIP
+      {
+        id: '06',
+        name: 'Dr. Sukamto',
+        role: 'vip',
+        roleLabel: 'VIP',
+        seatLabel: 'Kursi VIP',
+        photo: './public/images/guests/06_Dr_Sukamto.jpg'
+      },
+      {
+        id: '07',
+        name: 'Andi Setiawan',
+        role: 'vip',
+        roleLabel: 'VIP',
+        seatLabel: 'Kursi VIP',
+        photo: './public/images/guests/07_Andi_Setiawan.jpg'
+      },
+      {
+        id: '08',
+        name: 'Iwan Budiyono',
+        role: 'vip',
+        roleLabel: 'VIP',
+        seatLabel: 'Kursi VIP',
+        photo: './public/images/guests/08_Iwan_Budiyono.jpg'
+      },
+      {
+        id: '09',
+        name: 'Kuwat Santoso',
+        role: 'vip',
+        roleLabel: 'VIP',
+        seatLabel: 'Kursi VIP',
+        photo: './public/images/guests/09_Kuwat_Santoso.jpg'
+      },
+      {
+        id: '10',
+        name: 'Idhawati Hestiningsih',
+        role: 'vip',
+        roleLabel: 'VIP',
+        seatLabel: 'Kursi VIP',
+        photo: './public/images/guests/10_Idhawati_Hestiningsih.jpg'
+      },
+      {
+        id: '11',
+        name: 'Bp. Deden Dermawan Septina, S.T',
+        subtitle: 'Direktur PT. Autentik Karya Analitika',
+        role: 'vip',
+        roleLabel: 'VIP',
+        seatLabel: 'Kursi VIP',
+        photo: './public/images/guests/11_Deden_Dermawan_Septina.jpg'
+      },
+      {
+        id: '12',
+        name: 'Bp. Wahyu Setyadi, A.Md',
+        subtitle: 'General Manager PT. Jaya Setya Plastik',
+        role: 'vip',
+        roleLabel: 'VIP',
+        seatLabel: 'Kursi VIP',
+        photo: './public/images/guests/12_Wahyu_Setyadi.jpg'
+      }
+    ];
+
+    const state = {
+      checkedIds: new Set(),
+      statusFilter: 'all', // 'all' | 'pending' | 'checked'
+      roleFilter: 'all',   // 'all' | 'direktur' | 'vip'
+      query: '',
+      singleCol: false,
+      modalGuestId: null,
+      lastToggledId: null
+    };
+
+    let toastTimer = null;
+
+    // --- Cookie + localStorage persistence ---
+    function readCookie(name) {
+      const prefix = name + '=';
+      const parts = document.cookie.split(';');
+      for (const part of parts) {
+        const trimmed = part.trim();
+        if (trimmed.startsWith(prefix)) {
+          return decodeURIComponent(trimmed.slice(prefix.length));
+        }
+      }
+      return null;
+    }
+
+    function writeCookie(name, value, maxAgeSeconds) {
+      document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${maxAgeSeconds}; path=/; SameSite=Lax`;
+    }
+
+    function loadSavedCheckins() {
+      let raw = readCookie(COOKIE_NAME);
+      if (!raw) {
+        try {
+          raw = localStorage.getItem(COOKIE_NAME);
+        } catch (_) {}
+      }
+      if (!raw) return;
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          const validIds = new Set(GUESTS.map(g => g.id));
+          state.checkedIds = new Set(parsed.filter(id => validIds.has(id)));
+        }
+      } catch (_) {}
+    }
+
+    function saveCheckins() {
+      const payload = JSON.stringify(Array.from(state.checkedIds));
+      writeCookie(COOKIE_NAME, payload, COOKIE_MAX_AGE);
+      try {
+        localStorage.setItem(COOKIE_NAME, payload);
+      } catch (_) {}
+    }
+
+    // --- Helpers ---
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toggleGuest(id, showFeedback = true) {
+      const guest = GUESTS.find(g => g.id === id);
+      if (!guest) return;
+
+      const willCheckIn = !state.checkedIds.has(id);
+      if (willCheckIn) {
+        state.checkedIds.add(id);
+      } else {
+        state.checkedIds.delete(id);
+      }
+      saveCheckins();
+      render();
+
+      if (state.modalGuestId === id) {
+        renderModalContent(guest);
+      }
+
+      if (showFeedback) {
+        state.lastToggledId = id;
+        showToast(
+          willCheckIn
+            ? `✓ ${guest.name} — Sudah Masuk`
+            : `↩ ${guest.name} — Batal Masuk`
+        );
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // --- Rendering ---
+    function renderStats() {
+      const dirTotal = GUESTS.filter(g => g.role === 'direktur').length;
+      const dirIn = GUESTS.filter(g => g.role === 'direktur' && state.checkedIds.has(g.id)).length;
+      const vipTotal = GUESTS.filter(g => g.role === 'vip').length;
+      const vipIn = GUESTS.filter(g => g.role === 'vip' && state.checkedIds.has(g.id)).length;
+      const totalIn = state.checkedIds.size;
+
+      document.getElementById('statsRow').innerHTML = `
+        <span class="stat-pill direktur">👑 Dir ${dirIn}/${dirTotal}</span>
+        <span class="stat-pill vip">⭐ VIP ${vipIn}/${vipTotal}</span>
+        <span class="stat-pill total">✓ ${totalIn}/${GUESTS.length}</span>
+      `;
+    }
+
+    function getFilteredGuests() {
+      const q = state.query.trim().toLowerCase();
+      return GUESTS.filter(g => {
+        if (state.roleFilter !== 'all' && g.role !== state.roleFilter) return false;
+        const isChecked = state.checkedIds.has(g.id);
+        if (state.statusFilter === 'pending' && isChecked) return false;
+        if (state.statusFilter === 'checked' && !isChecked) return false;
+        if (
+          q &&
+          !g.name.toLowerCase().includes(q) &&
+          !g.roleLabel.toLowerCase().includes(q) &&
+          !(g.subtitle && g.subtitle.toLowerCase().includes(q))
+        ) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function buildCardHtml(guest) {
+      const checked = state.checkedIds.has(guest.id);
+      const badgeIcon = guest.role === 'direktur' ? '👑' : '⭐';
+      const statusText = checked ? '✓ SUDAH MASUK' : 'Ketuk: Belum Masuk';
+
+      return `
+        <article
+          class="guest-card role-${guest.role} ${checked ? 'checked-in' : ''}"
+          data-id="${guest.id}"
+          tabindex="0"
+          role="button"
+          aria-pressed="${checked}"
+          aria-label="${escapeHtml(guest.name)} (${guest.roleLabel}) — ${checked ? 'Sudah masuk' : 'Belum masuk'}"
+        >
+          <div class="photo-box">
+            <img src="${guest.photo}" alt="${escapeHtml(guest.name)}" loading="lazy" />
+            <span class="role-badge ${guest.role}">${badgeIcon} ${guest.roleLabel}</span>
+            <button
+              type="button"
+              class="zoom-btn"
+              data-zoom="${guest.id}"
+              aria-label="Perbesar foto ${escapeHtml(guest.name)}"
+              title="Perbesar foto"
+            >🔍</button>
+            <div class="status-overlay">${statusText}</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="guest-name">${escapeHtml(guest.name)}</h3>
+              ${guest.subtitle ? `<div class="guest-subtitle">${escapeHtml(guest.subtitle)}</div>` : ''}
+            </div>
+            <div class="seat-note">🪑 ${guest.seatLabel}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSection(title, titleClass, subtitle, list) {
+      if (!list.length) return '';
+      const gridClass = state.singleCol ? 'guest-grid single-col' : 'guest-grid';
+      return `
+        <section>
+          <div class="section-header">
+            <h2 class="section-title ${titleClass}">${title}</h2>
+            <span class="section-sub">${subtitle}</span>
+          </div>
+          <div class="${gridClass}">
+            ${list.map(buildCardHtml).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      renderStats();
+
+      const filtered = getFilteredGuests();
+      const container = document.getElementById('guestContainer');
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            Tidak ada tamu yang cocok dengan filter / pencarian saat ini.
+          </div>
+        `;
+        return;
+      }
+
+      const direkturList = filtered.filter(g => g.role === 'direktur');
+      const vipList = filtered.filter(g => g.role === 'vip');
+
+      let html = '';
+      if (direkturList.length) {
+        const dirIn = direkturList.filter(g => state.checkedIds.has(g.id)).length;
+        html += renderSection(
+          '👑 Petinggi / Direktur',
+          'direktur',
+          `Kursi Direktur • ${dirIn}/${direkturList.length} hadir`,
+          direkturList
+        );
+      }
+      if (vipList.length) {
+        const vipIn = vipList.filter(g => state.checkedIds.has(g.id)).length;
+        html += renderSection(
+          '⭐ Tamu VIP',
+          'vip',
+          `Kursi VIP • ${vipIn}/${vipList.length} hadir`,
+          vipList
+        );
+      }
+
+      container.innerHTML = html;
+    }
+
+    // --- Modal ---
+    function openZoomModal(id) {
+      const guest = GUESTS.find(g => g.id === id);
+      if (!guest) return;
+      state.modalGuestId = id;
+      renderModalContent(guest);
+      document.getElementById('zoomModal').classList.add('open');
+    }
+
+    function renderModalContent(guest) {
+      const checked = state.checkedIds.has(guest.id);
+      const badgeIcon = guest.role === 'direktur' ? '👑' : '⭐';
+
+      const img = document.getElementById('modalImg');
+      img.src = guest.photo;
+      img.alt = guest.name;
+
+      document.getElementById('modalTitle').textContent = guest.name;
+      const roleWithOrg = guest.subtitle ? `${guest.roleLabel} (${guest.subtitle})` : guest.roleLabel;
+      document.getElementById('modalMeta').textContent =
+        `${badgeIcon} ${roleWithOrg} — Arahkan ke ${guest.seatLabel} • Status: ${checked ? 'Sudah Masuk ✓' : 'Belum Masuk'}`;
+
+      const btn = document.getElementById('modalToggleBtn');
+      btn.textContent = checked ? '↩ Batalkan Status Masuk' : '✓ Tandai Sudah Masuk';
+      btn.className = `modal-toggle-btn ${checked ? 'mark-out' : 'mark-in'}`;
+    }
+
+    function closeZoomModal() {
+      state.modalGuestId = null;
+      document.getElementById('zoomModal').classList.remove('open');
+    }
+
+    // --- Event Listeners ---
+    document.getElementById('guestContainer').addEventListener('click', (e) => {
+      const zoomBtn = e.target.closest('[data-zoom]');
+      if (zoomBtn) {
+        e.stopPropagation();
+        openZoomModal(zoomBtn.dataset.zoom);
+        return;
+      }
+      const card = e.target.closest('.guest-card');
+      if (card) {
+        toggleGuest(card.dataset.id);
+      }
+    });
+
+    document.getElementById('guestContainer').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest('[data-zoom]')) return;
+      const card = e.target.closest('.guest-card');
+      if (card) {
+        e.preventDefault();
+        toggleGuest(card.dataset.id);
+      }
+    });
+
+    document.querySelectorAll('[data-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.statusFilter = btn.dataset.status;
+        document.querySelectorAll('[data-status]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-role]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.roleFilter = btn.dataset.role;
+        document.querySelectorAll('[data-role]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+
+    searchInput.addEventListener('input', () => {
+      state.query = searchInput.value;
+      clearSearch.classList.toggle('visible', state.query.length > 0);
+      render();
+    });
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      state.query = '';
+      clearSearch.classList.remove('visible');
+      render();
+      searchInput.focus();
+    });
+
+    document.getElementById('btnColToggle').addEventListener('click', (e) => {
+      state.singleCol = !state.singleCol;
+      e.currentTarget.textContent = state.singleCol ? '2 Kolom' : '1 Kolom';
+      render();
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (state.checkedIds.size === 0) {
+        showToast('Belum ada tamu yang ditandai masuk.');
+        return;
+      }
+      if (confirm(`Reset status masuk untuk semua (${state.checkedIds.size}) tamu?`)) {
+        state.checkedIds.clear();
+        saveCheckins();
+        render();
+        showToast('Semua status masuk berhasil di-reset.');
+      }
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeZoomModal);
+    document.getElementById('zoomModal').addEventListener('click', (e) => {
+      if (e.target.id === 'zoomModal') closeZoomModal();
+    });
+    document.getElementById('modalToggleBtn').addEventListener('click', () => {
+      if (state.modalGuestId) toggleGuest(state.modalGuestId);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.modalGuestId) closeZoomModal();
+    });
+
+    document.getElementById('toastUndo').addEventListener('click', () => {
+      if (state.lastToggledId) {
+        const id = state.lastToggledId;
+        state.lastToggledId = null;
+        toggleGuest(id, false);
+        document.getElementById('toast').classList.remove('show');
+      }
+    });
+
+    // Init
+    loadSavedCheckins();
+    render();
+  </script>
+</body>
+</html>
